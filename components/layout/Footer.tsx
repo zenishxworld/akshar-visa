@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Phone,
   Mail,
@@ -49,16 +50,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div>
-            <Link href="/" className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-                <span className="text-white font-extrabold text-lg">A</span>
-              </div>
-              <div>
-                <span className="font-extrabold text-lg leading-tight block" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  Akshar Visa
-                </span>
-                <span className="text-blue-400 text-xs block">Immigration</span>
-              </div>
+            <Link href="/" className="flex items-center mb-5">
+              <Image
+                src="/Logo.png"
+                alt="Akshar Visa Immigration"
+                width={160}
+                height={56}
+                className="h-12 w-auto object-contain brightness-0 invert"
+              />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
               {SITE.description}

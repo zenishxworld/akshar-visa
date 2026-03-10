@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FloatingButtons from "@/components/ui/FloatingCallButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aksharvisaimmigration.com"),
@@ -141,6 +142,7 @@ export default function RootLayout({
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
+        <FloatingButtons />
       </body>
     </html>
   );

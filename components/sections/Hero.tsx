@@ -10,6 +10,13 @@ const HERO_FEATURES = [
   "5,000+ Visas Processed",
 ];
 
+const STATS = [
+  { value: "14+", label: "Years", bg: "from-blue-600/30 to-blue-800/30", border: "border-blue-500/30" },
+  { value: "5K+", label: "Visas", bg: "from-green-600/30 to-green-800/30", border: "border-green-500/30" },
+  { value: "98%", label: "Success", bg: "from-purple-600/30 to-purple-800/30", border: "border-purple-500/30" },
+  { value: "3", label: "Offices", bg: "from-yellow-600/20 to-orange-600/20", border: "border-yellow-500/30" },
+];
+
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden" aria-label="Hero">
@@ -41,15 +48,15 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 lg:py-0">
-        <div className="grid lg:grid-cols-2 gap-16 items-center min-h-screen">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 py-28 sm:py-32 lg:py-0 w-full">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-screen">
           {/* Left content */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm text-blue-100 mb-8"
+              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm text-blue-100 mb-6 sm:mb-8"
             >
               <Star size={13} className="text-yellow-400 fill-yellow-400" aria-hidden="true" />
               Trusted by 5,000+ Clients Across India Since 2007
@@ -59,8 +66,8 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-5 sm:mb-6"
+              style={{ fontFamily: "'Brockman', 'Plus Jakarta Sans', sans-serif" }}
             >
               Your Gateway to{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400">
@@ -72,7 +79,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-lg text-blue-100/80 leading-relaxed mb-8 max-w-xl"
+              className="text-base sm:text-lg text-blue-100/80 leading-relaxed mb-6 sm:mb-8 max-w-xl"
             >
               India&apos;s most trusted immigration consultants. Expert guidance
               for studying, working, and settling in Germany, Canada, UK,
@@ -84,7 +91,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="space-y-2 mb-10"
+              className="space-y-2 mb-8 sm:mb-10"
             >
               {HERO_FEATURES.map((f) => (
                 <li key={f} className="flex items-center gap-2 text-blue-100">
@@ -99,57 +106,60 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex flex-wrap gap-4"
+              className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold rounded-2xl shadow-xl shadow-yellow-400/30 transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold rounded-2xl shadow-xl shadow-yellow-400/30 transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 text-sm sm:text-base"
               >
                 Book Free Consultation
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-2xl border border-white/20 backdrop-blur-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-2xl border border-white/20 backdrop-blur-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-sm sm:text-base"
               >
                 Explore Services
               </Link>
             </motion.div>
+
+            {/* Mobile-only stats pills */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.65 }}
+              className="flex lg:hidden flex-wrap gap-2 mt-8"
+            >
+              {STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className={`flex items-center gap-2 bg-gradient-to-br ${stat.bg} border ${stat.border} backdrop-blur-sm rounded-xl px-4 py-2`}
+                >
+                  <span className="text-lg font-extrabold text-white" style={{ fontFamily: "'Brockman', sans-serif" }}>
+                    {stat.value}
+                  </span>
+                  <span className="text-xs text-blue-200">{stat.label}</span>
+                </div>
+              ))}
+              {/* Flags row on mobile */}
+              <div className="w-full flex flex-wrap gap-2 mt-1">
+                {["🇩🇪", "🇨🇦", "🇬🇧", "🇦🇺", "🇺🇸", "🇳🇱", "🇫🇷", "🇫🇮"].map((flag, i) => (
+                  <span key={i} className="text-xl hover:scale-125 transition-transform cursor-default">
+                    {flag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           </div>
 
-          {/* Right: Stats cards */}
+          {/* Right: Stats cards — desktop only */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
             className="hidden lg:grid grid-cols-2 gap-5"
           >
-            {[
-              {
-                value: "14+",
-                label: "Years of Experience",
-                bg: "from-blue-600/30 to-blue-800/30",
-                border: "border-blue-500/30",
-              },
-              {
-                value: "5K+",
-                label: "Visas Processed",
-                bg: "from-green-600/30 to-green-800/30",
-                border: "border-green-500/30",
-              },
-              {
-                value: "98%",
-                label: "Satisfied Clients",
-                bg: "from-purple-600/30 to-purple-800/30",
-                border: "border-purple-500/30",
-              },
-              {
-                value: "3",
-                label: "Offices Across India",
-                bg: "from-yellow-600/20 to-orange-600/20",
-                border: "border-yellow-500/30",
-              },
-            ].map((stat, i) => (
+            {STATS.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -159,7 +169,7 @@ export default function Hero() {
               >
                 <span
                   className="block text-4xl font-extrabold text-white mb-1"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  style={{ fontFamily: "'Brockman', 'Plus Jakarta Sans', sans-serif" }}
                 >
                   {stat.value}
                 </span>
@@ -205,4 +215,6 @@ export default function Hero() {
       </div>
     </section>
   );
+  
 }
+
