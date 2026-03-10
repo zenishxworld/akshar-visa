@@ -48,7 +48,7 @@ export default function ContactForm() {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-6">
-          <CheckCircle size={36} className="text-green-600" />
+          <CheckCircle size={36} className="text-green-600" aria-hidden="true" />
         </div>
         <h3
           className="text-2xl font-bold text-slate-900 mb-3"
@@ -80,6 +80,7 @@ export default function ContactForm() {
             name="name"
             type="text"
             required
+            aria-required="true"
             placeholder="Rahul Sharma"
             className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
           />
@@ -98,6 +99,7 @@ export default function ContactForm() {
             name="email"
             type="email"
             required
+            aria-required="true"
             placeholder="rahul@email.com"
             className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
           />
@@ -176,6 +178,7 @@ export default function ContactForm() {
             id="message"
             name="message"
             required
+            aria-required="true"
             rows={4}
             placeholder="Tell us about your situation and goals..."
             className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
@@ -195,7 +198,7 @@ export default function ContactForm() {
           </>
         ) : (
           <>
-            <Send size={16} />
+            <Send size={16} aria-hidden="true" />
             Send Message
           </>
         )}

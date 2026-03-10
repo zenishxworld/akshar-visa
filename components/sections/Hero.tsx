@@ -12,10 +12,11 @@ const HERO_FEATURES = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center overflow-hidden" aria-label="Hero">
       {/* Background gradient */}
       <div
         className="absolute inset-0 z-0"
+        aria-hidden="true"
         style={{
           background:
             "linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%)",
@@ -23,7 +24,7 @@ export default function Hero() {
       />
 
       {/* Decorative circles */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full bg-blue-500/10 blur-3xl" />
         <div className="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-indigo-500/10 blur-3xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full border border-white/5" />
@@ -50,7 +51,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm text-blue-100 mb-8"
             >
-              <Star size={13} className="text-yellow-400 fill-yellow-400" />
+              <Star size={13} className="text-yellow-400 fill-yellow-400" aria-hidden="true" />
               Trusted by 5,000+ Clients Across India Since 2007
             </motion.div>
 
@@ -87,7 +88,7 @@ export default function Hero() {
             >
               {HERO_FEATURES.map((f) => (
                 <li key={f} className="flex items-center gap-2 text-blue-100">
-                  <CheckCircle2 size={16} className="text-green-400 shrink-0" />
+                  <CheckCircle2 size={16} className="text-green-400 shrink-0" aria-hidden="true" />
                   <span className="text-sm">{f}</span>
                 </li>
               ))}
@@ -102,14 +103,14 @@ export default function Hero() {
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold rounded-2xl shadow-xl shadow-yellow-400/30 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-7 py-4 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold rounded-2xl shadow-xl shadow-yellow-400/30 transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
               >
                 Book Free Consultation
-                <ArrowRight size={18} />
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-2xl border border-white/20 backdrop-blur-sm transition-all"
+                className="inline-flex items-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-2xl border border-white/20 backdrop-blur-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Explore Services
               </Link>

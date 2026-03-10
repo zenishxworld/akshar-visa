@@ -69,6 +69,56 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: "Akshar Visa Immigration",
+    description:
+      "India's trusted immigration consultants since 2007, helping students and professionals realise their dreams of studying, working, and living abroad.",
+    url: "https://aksharvisaimmigration.com",
+    telephone: "+918799142717",
+    email: "info@aksharvisaimmigration.com",
+    foundingDate: "2007",
+    image: "https://aksharvisaimmigration.com/og-image.jpg",
+    address: [
+      {
+        "@type": "PostalAddress",
+        streetAddress:
+          "GF18, Windsor Plaza, RC Dutt Road, Alkapuri",
+        addressLocality: "Vadodara",
+        addressRegion: "Gujarat",
+        postalCode: "390007",
+        addressCountry: "IN",
+      },
+      {
+        "@type": "PostalAddress",
+        streetAddress:
+          "302-303, V Square Complex, Bhaikaka Statue Chokedi, Vallabh Vidhyanagar",
+        addressLocality: "Anand",
+        addressRegion: "Gujarat",
+        postalCode: "388120",
+        addressCountry: "IN",
+      },
+      {
+        "@type": "PostalAddress",
+        streetAddress:
+          "302, 3rd Floor, Town Plaza, Bhakti Circle Road, Nr Raspan Arcade, Nikol",
+        addressLocality: "Ahmedabad",
+        addressRegion: "Gujarat",
+        postalCode: "382350",
+        addressCountry: "IN",
+      },
+    ],
+    openingHours: ["Mo-Fr 10:00-19:00", "Sa 10:00-17:00"],
+    sameAs: [
+      "https://www.facebook.com/",
+      "https://www.linkedin.com/",
+      "https://www.twitter.com/",
+      "https://www.youtube.com/",
+    ],
+    priceRange: "Free Consultation",
+  };
+
   return (
     <html lang="en">
       <head>
@@ -82,10 +132,14 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body>
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>

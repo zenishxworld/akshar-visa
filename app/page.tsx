@@ -1,13 +1,16 @@
+import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import ServicesSection from "@/components/sections/ServicesSection";
-import CountriesSection from "@/components/sections/CountriesSection";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
-import ProcessSection from "@/components/sections/ProcessSection";
-import CoachingSection from "@/components/sections/CoachingSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import FAQSection from "@/components/sections/FAQSection";
-import BlogSection from "@/components/sections/BlogSection";
-import CTASection from "@/components/sections/CTASection";
+
+// Lazy-load below-fold sections for faster initial page load
+const CountriesSection = dynamic(() => import("@/components/sections/CountriesSection"));
+const WhyChooseUs = dynamic(() => import("@/components/sections/WhyChooseUs"));
+const ProcessSection = dynamic(() => import("@/components/sections/ProcessSection"));
+const CoachingSection = dynamic(() => import("@/components/sections/CoachingSection"));
+const TestimonialsSection = dynamic(() => import("@/components/sections/TestimonialsSection"));
+const FAQSection = dynamic(() => import("@/components/sections/FAQSection"));
+const BlogSection = dynamic(() => import("@/components/sections/BlogSection"));
+const CTASection = dynamic(() => import("@/components/sections/CTASection"));
 
 export default function HomePage() {
   return (

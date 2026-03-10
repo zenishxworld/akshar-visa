@@ -65,26 +65,27 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               {[
-                { href: SITE.social.facebook, Icon: Facebook },
-                { href: SITE.social.linkedin, Icon: Linkedin },
-                { href: SITE.social.twitter, Icon: Twitter },
-                { href: SITE.social.youtube, Icon: Youtube },
-              ].map(({ href, Icon }) => (
+                { href: SITE.social.facebook, Icon: Facebook, label: "Facebook" },
+                { href: SITE.social.linkedin, Icon: Linkedin, label: "LinkedIn" },
+                { href: SITE.social.twitter, Icon: Twitter, label: "Twitter" },
+                { href: SITE.social.youtube, Icon: Youtube, label: "YouTube" },
+              ].map(({ href, Icon, label }) => (
                 <a
                   key={href}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Follow us on ${label}`}
                   className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 flex items-center justify-center text-slate-400 hover:text-white transition-all"
                 >
-                  <Icon size={15} />
+                  <Icon size={15} aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
 
           {/* Services */}
-          <div>
+          <nav aria-label="Footer services">
             <h3 className="font-bold text-sm uppercase tracking-widest text-blue-400 mb-5">
               Our Services
             </h3>
@@ -100,10 +101,10 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Quick links */}
-          <div>
+          <nav aria-label="Footer quick links">
             <h3 className="font-bold text-sm uppercase tracking-widest text-blue-400 mb-5">
               Quick Links
             </h3>
@@ -124,7 +125,7 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Contact */}
           <div>
@@ -133,7 +134,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-4">
               <li className="flex gap-3">
-                <Phone size={16} className="text-blue-400 shrink-0 mt-0.5" />
+                <Phone size={16} className="text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-sm text-slate-400">
                   <a href={`tel:${SITE.phone1.replace(/\s/g, "")}`} className="hover:text-white transition-colors block">
                     {SITE.phone1}
@@ -144,7 +145,7 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex gap-3">
-                <Mail size={16} className="text-blue-400 shrink-0 mt-0.5" />
+                <Mail size={16} className="text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <a
                   href={`mailto:${SITE.email}`}
                   className="text-sm text-slate-400 hover:text-white transition-colors"
@@ -153,7 +154,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex gap-3">
-                <MapPin size={16} className="text-blue-400 shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-sm text-slate-400 space-y-1">
                   {SITE.offices.map((o) => (
                     <a
@@ -169,7 +170,7 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex gap-3">
-                <Clock size={16} className="text-blue-400 shrink-0 mt-0.5" />
+                <Clock size={16} className="text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-sm text-slate-400">
                   <p>{SITE.hours.weekdays}</p>
                   <p>{SITE.hours.saturday}</p>

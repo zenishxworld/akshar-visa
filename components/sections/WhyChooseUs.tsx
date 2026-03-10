@@ -3,7 +3,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import CountUp from "react-countup";
-import { useIntersectionObserver } from "@/lib/hooks";
 import { STATS, WHY_CHOOSE_US } from "@/lib/data";
 import {
   Award,
@@ -26,7 +25,8 @@ const ICONS: Record<string, React.ElementType> = {
 export default function WhyChooseUs() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const { ref: statsRef, isVisible: statsVisible } = useIntersectionObserver();
+  const statsRef = useRef(null);
+  const statsVisible = useInView(statsRef, { once: true, margin: "-40px" });
 
   return (
     <section className="py-20 lg:py-28 bg-white" id="why-us">
@@ -88,7 +88,7 @@ export default function WhyChooseUs() {
 
         {/* Stats strip */}
         <div
-          ref={statsRef as React.RefObject<HTMLDivElement>}
+          ref={statsRef}
           className="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 rounded-3xl p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white"
         >
           {STATS.map((stat, i) => (
