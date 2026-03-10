@@ -86,16 +86,25 @@ export default function Navbar() {
 
         <div className="max-w-7xl mx-auto px-6" ref={dropdownRef}>
           <div className="flex items-center justify-between">
-            {/* Logo — show original colors when solid, inverted white when on hero */}
-            <Link href="/" className="flex items-center group" onClick={closeMobileMenu}>
+            {/* Logo */}
+            <Link href="/" className="relative flex items-center shrink-0" onClick={closeMobileMenu}>
+              {/* Normal logo — visible when scrolled / solid header */}
               <Image
                 src="/Logo.png"
                 alt="Akshar Visa Immigration"
                 width={160}
                 height={56}
-                className={`h-12 w-auto object-contain transition-all duration-300 ${solid ? "brightness-100" : "brightness-0 invert"
-                  }`}
+                className={`h-12 w-auto object-contain transition-opacity duration-300 ${solid ? "opacity-100" : "opacity-0"}`}
                 priority
+              />
+              {/* White logo — visible on transparent hero */}
+              <Image
+                src="/Logo.png"
+                alt=""
+                width={160}
+                height={56}
+                aria-hidden="true"
+                className={`absolute inset-0 h-12 w-auto object-contain brightness-0 invert transition-opacity duration-300 ${solid ? "opacity-0" : "opacity-100"}`}
               />
             </Link>
 
